@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Shop.Models"
+             x:Class="Shop.MainPage"
+             Title="Менеджер Товарів">
+
+    <VerticalStackLayout Padding="10" Spacing="10">
+
+        <Label Text="Список Товарів" 
+               FontSize="Title" 
+               HorizontalOptions="Center" 
+               Margin="0, 10, 0, 0" />
+
+        <CollectionView x:Name="ItemsCollectionView"
+                        ItemsSource="{Binding Products}" 
+                        SelectionMode="Single">
+
+            <CollectionView.Header>
+                <Grid Padding="10" BackgroundColor="#F0F0F0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="1*" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+                    <Label Grid.Column="0" Text="Назва та Тип" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="Країна" FontAttributes="Bold" />
+                    <Label Grid.Column="2" Text="Ціна" FontAttributes="Bold" />
+                    <Label Grid.Column="3" Text="К-ть/Сторінки" FontAttributes="Bold" />
+                </Grid>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Tovar">
+                    <Grid Padding="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Label Grid.Column="0" Text="{Binding Name, StringFormat='{0} ({1})', ConverterParameter='ProductType'}" />
+                        <Label Grid.Column="1" Text="{Binding OriginCountry}" />
+                        <Label Grid.Column="2" Text="{Binding Price, StringFormat='{0:F2} ₴'}" />
+
+                        <Label Grid.Column="3">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding ProductType}" Value="Food Product">
+                                    <Setter Property="Text" Value="{Binding Quantity, StringFormat='{0} {1}', ConverterParameter='UnitOfMeasure'}" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label" Binding="{Binding ProductType}" Value="Book">
+                                    <Setter Property="Text" Value="{Binding NumberOfPages, StringFormat='{0} ст.'}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0, 10, 0, 0">
+            <Button Text="Додати Книгу" 
+                    Clicked="AddBookButton_Clicked" />
+            <Button Text="Додати Продукт" 
+                    Clicked="AddFoodProductButton_Clicked" />
+            <Button Text="Видалити Вибране" 
+                    Clicked="RemoveItemButton_Clicked"
+                    BackgroundColor="Red" 
+                    TextColor="White"/>
+        </HorizontalStackLayout>
+
+    </VerticalStackLayout>
+</ContentPage>
+    
